@@ -9,7 +9,11 @@ const PORT = process.env.PORT || 4000;
 // middleware add 
 app.use(express.json());
 const fileUpload = require("express-fileupload");
-app.use(fileUpload());
+app.use(fileUpload({
+    useTempFiles : true,
+    tempFileDir : "/tmp/"
+}));
+
 
 // db connect
 const db = require("./config/database");
